@@ -1,17 +1,34 @@
 
+let cart = [];
+
+try {
+    const savedCart = JSON.parse(sessionStorage.getItem("greenbasket-cart"));
+
+    if (Array.isArray(savedCart)) {
+        cart = savedCart;
+    }
+} catch (error) {
+    cart = [];
+}
+
 const search = document.getElementById("search");
 const category = document.getElementById("category");
-const products = document.querySelectorAll(".product");
+const products = document.querySelectorAll(".product[data-category]");
 const addButtons = document.querySelectorAll(".add-btn");
 
-const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
 const cartItems = document.getElementById("cart-items");
 const emptyCart = document.getElementById("empty-cart");
 const clearCart = document.getElementById("clear-cart");
 const cartMessage = document.getElementById("cart-message");
 
-let cart = [];
+function saveCart() {
+    try {
+        sessionStorage.setItem("greenbasket-cart", JSON.stringify(cart));
+    } catch (error) {
+        return;
+    }
+}
 
 function filterProducts() {
 
@@ -22,7 +39,7 @@ function filterProducts() {
 
     products.forEach(function(product) {
 
-        const productName = product.querySelector("h3")
+        const productName = product.querySelector("h2")
             .textContent.toLowerCase();
 
         const productCategory = product.dataset.category;
@@ -46,9 +63,10 @@ function filterProducts() {
         visibleProducts !== 0;
 }
 
-search.addEventListener("input", filterProducts);
-
-category.addEventListener("change", filterProducts);
+if (search && category) {
+    search.addEventListener("input", filterProducts);
+    category.addEventListener("change", filterProducts);
+}
 
 addButtons.forEach(function(button) {
 
@@ -75,10 +93,10 @@ addButtons.forEach(function(button) {
 
         }
 
+        saveCart();
         updateCart();
 
-        cartMessage.textContent =
-            name + " added to your cart.";
+        cartMessage.textContent = name + " added to your cart.";
 
     });
 
@@ -86,10 +104,12 @@ addButtons.forEach(function(button) {
 
 function updateCart() {
 
-    cartItems.innerHTML = "";
-
     let total = 0;
     let count = 0;
+
+    if (cartItems) {
+        cartItems.innerHTML = "";
+    }
 
     cart.forEach(function(item) {
 
@@ -98,71 +118,114 @@ function updateCart() {
         total += itemTotal;
         count += item.quantity;
 
-        const listItem = document.createElement("li");
+        if (cartItems) {
 
-        const productName = document.createElement("span");
+            const listItem = document.createElement("li");
 
-        productName.textContent =
-            item.name + " × " + item.quantity;
+            const productName = document.createElement("span");
 
-        const productPrice = document.createElement("span");
+            productName.textContent =
+                item.name + " × " + item.quantity;
 
-        productPrice.textContent =
-            "$" + itemTotal.toFixed(2);
+            const productPrice = document.createElement("span");
 
-        listItem.appendChild(productName);
-        listItem.appendChild(productPrice);
+            productPrice.textContent =
+                "$" + itemTotal.toFixed(2);
 
-        cartItems.appendChild(listItem);
+            listItem.appendChild(productName);
+            listItem.appendChild(productPrice);
+
+            cartItems.appendChild(listItem);
+
+        }
 
     });
 
-    cartCount.textContent = count;
+    document.querySelectorAll(".cart-count").forEach(function(element) {
+        element.textContent = count;
+    });
 
-    cartTotal.textContent = total.toFixed(2);
+    if (cartTotal) {
+        cartTotal.textContent = total.toFixed(2);
+    }
 
-    emptyCart.hidden = cart.length > 0;
+    if (emptyCart) {
+        emptyCart.hidden = cart.length > 0;
+    }
 
-    clearCart.disabled = cart.length === 0;
+    if (clearCart) {
+        clearCart.disabled = cart.length === 0;
+    }
+
 }
 
-clearCart.addEventListener("click", function() {
+if (clearCart) {
 
-    cart = [];
+    clearCart.addEventListener("click", function() {
 
-    updateCart();
+        cart = [];
 
-    cartMessage.textContent =
-        "Your cart has been cleared.";
+        saveCart();
+        updateCart();
+
+        cartMessage.textContent =
+            "Your cart has been cleared.";
+
+    });
+
+}
+
+const galleryButtons = document.querySelectorAll(".gallery-btn");
+const largeImage = document.getElementById("large-image");
+const imageCaption = document.getElementById("image-caption");
+
+galleryButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        largeImage.src = button.dataset.image;
+        largeImage.alt = button.dataset.alt;
+        imageCaption.textContent = button.dataset.caption;
+
+        galleryButtons.forEach(function(item) {
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+
+    });
 
 });
 
 const contactForm = document.getElementById("contact-form");
-
 const formMessage = document.getElementById("form-message");
 
-contactForm.addEventListener("submit", function(event) {
+if (contactForm) {
 
-    event.preventDefault();
+    contactForm.addEventListener("submit", function(event) {
 
-    const name = document.getElementById("name").value.trim();
+        event.preventDefault();
 
-    const message = document.getElementById("message").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
 
-    if (name === "" || message === "") {
+        if (name === "" || email === "" || message === "") {
+
+            formMessage.textContent =
+                "Please complete all fields.";
+
+            return;
+
+        }
 
         formMessage.textContent =
-            "Please complete all fields.";
+            "Thank you! Your form has been completed successfully. No information has been sent or stored.";
 
-        return;
-    }
+        contactForm.reset();
 
-    formMessage.textContent =
-        "Thank you, " + name +
-        "! Your form has been completed successfully. This is a demonstration form.";
+    });
 
-    contactForm.reset();
-
-});
+}
 
 updateCart();
