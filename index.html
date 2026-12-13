@@ -4,262 +4,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GreenBasket online grocery store">
-    <title>GreenBasket | Online Grocery Store</title>
+    <title>GreenBasket | Home</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <a href="#main" class="skip-link">Skip to main content</a>
+
     <header>
         <div class="navbar">
-            <a href="#home" class="logo">Green<span>Basket</span></a>
+            <a href="index.html" class="logo">Green<span>Basket</span></a>
 
             <nav aria-label="Main navigation">
-                <a href="#home">Home</a>
-                <a href="#products">Products</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact</a>
-                <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="products.html#cart">Cart (<span class="cart-count">0</span>)</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main">
 
-        <section class="hero" id="home">
+        <section class="hero">
             <div class="hero-content">
+
                 <h1>Fresh Groceries for Everyday Life</h1>
-                <p>Shop fresh fruits, vegetables and daily essentials at affordable prices.</p>
-                <a href="#products" class="shop-btn">Shop Now</a>
+
+                <p>GreenBasket is an online grocery store offering fresh fruits, vegetables and daily essentials at affordable prices. We make everyday grocery shopping simple, convenient and accessible for individuals and families.</p>
+
+                <a href="products.html" class="shop-btn">Shop Now</a>
+
             </div>
         </section>
 
-        <section class="services" aria-label="Our services">
+        <section class="services">
 
-            <div class="service">
-                <span aria-hidden="true">🥦</span>
-                <h3>Fresh Products</h3>
-                <p>Quality groceries every day</p>
-            </div>
+            <h2>Why Shop With Us?</h2>
 
-            <div class="service">
-                <span aria-hidden="true">🚚</span>
-                <h3>Home Delivery</h3>
-                <p>Convenient grocery shopping</p>
-            </div>
+            <div class="service-grid">
 
-            <div class="service">
-                <span aria-hidden="true">💰</span>
-                <h3>Affordable Prices</h3>
-                <p>Great value for your money</p>
+                <div class="service">
+                    <span aria-hidden="true">🥦</span>
+                    <h3>Fresh Products</h3>
+                    <p>Quality groceries every day</p>
+                </div>
+
+                <div class="service">
+                    <span aria-hidden="true">🚚</span>
+                    <h3>Home Delivery</h3>
+                    <p>Convenient grocery shopping</p>
+                </div>
+
+                <div class="service">
+                    <span aria-hidden="true">💰</span>
+                    <h3>Affordable Prices</h3>
+                    <p>Great value for your money</p>
+                </div>
+
             </div>
 
         </section>
 
-        <section id="products" class="products-section">
+        <section class="products-section">
 
-            <h2>Our Products</h2>
+            <h2>Featured Products</h2>
+
             <p class="section-description">
-                Choose from our range of fresh groceries.
+                Discover some of our popular grocery products.
             </p>
-
-            <div class="filters">
-
-                <label for="search">Search:</label>
-                <input type="search" id="search" placeholder="Search products">
-
-                <label for="category">Category:</label>
-
-                <select id="category">
-                    <option value="all">All Products</option>
-                    <option value="fruit">Fruits</option>
-                    <option value="vegetable">Vegetables</option>
-                    <option value="dairy">Dairy &amp; Eggs</option>
-                    <option value="bakery">Bakery</option>
-                </select>
-
-            </div>
 
             <div class="product-grid">
 
-                <article class="product" data-category="fruit">
+                <article class="product">
                     <img src="images/banana.jpg" alt="Fresh bananas" loading="lazy">
                     <h3>Bananas</h3>
                     <p>1 kg</p>
                     <p class="price">$3.50</p>
-                    <button class="add-btn" data-name="Bananas" data-price="3.50" aria-label="Add bananas to cart">
-                        Add to Cart
-                    </button>
                 </article>
 
-                <article class="product" data-category="fruit">
+                <article class="product">
                     <img src="images/strawberry.jpg" alt="Fresh strawberries" loading="lazy">
                     <h3>Strawberries</h3>
                     <p>250 g</p>
                     <p class="price">$5.00</p>
-                    <button class="add-btn" data-name="Strawberries" data-price="5.00" aria-label="Add strawberries to cart">
-                        Add to Cart
-                    </button>
                 </article>
 
-                <article class="product" data-category="fruit">
-                    <img src="images/avocado.jpg" alt="Fresh avocados" loading="lazy">
-                    <h3>Avocados</h3>
-                    <p>2 pieces</p>
-                    <p class="price">$4.00</p>
-                    <button class="add-btn" data-name="Avocados" data-price="4.00" aria-label="Add avocados to cart">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <article class="product" data-category="vegetable">
-                    <img src="images/carrot.jpg" alt="Fresh carrots" loading="lazy">
-                    <h3>Carrots</h3>
-                    <p>1 kg</p>
-                    <p class="price">$2.50</p>
-                    <button class="add-btn" data-name="Carrots" data-price="2.50" aria-label="Add carrots to cart">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <article class="product" data-category="vegetable">
-                    <img src="images/potato.jpg" alt="Fresh potatoes" loading="lazy">
-                    <h3>Potatoes</h3>
-                    <p>1 kg</p>
-                    <p class="price">$3.00</p>
-                    <button class="add-btn" data-name="Potatoes" data-price="3.00" aria-label="Add potatoes to cart">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <article class="product" data-category="dairy">
+                <article class="product">
                     <img src="images/milk.jpg" alt="Fresh milk" loading="lazy">
                     <h3>Milk</h3>
                     <p>2 litres</p>
                     <p class="price">$4.50</p>
-                    <button class="add-btn" data-name="Milk" data-price="4.50" aria-label="Add milk to cart">
-                        Add to Cart
-                    </button>
                 </article>
 
-                <article class="product" data-category="dairy">
-                    <img src="images/eggs.jpg" alt="Fresh eggs" loading="lazy">
-                    <h3>Eggs</h3>
-                    <p>12 pieces</p>
-                    <p class="price">$6.00</p>
-                    <button class="add-btn" data-name="Eggs" data-price="6.00" aria-label="Add eggs to cart">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <article class="product" data-category="bakery">
+                <article class="product">
                     <img src="images/bread.jpg" alt="Freshly baked bread" loading="lazy">
                     <h3>Bread</h3>
                     <p>1 loaf</p>
                     <p class="price">$3.80</p>
-                    <button class="add-btn" data-name="Bread" data-price="3.80" aria-label="Add bread to cart">
-                        Add to Cart
-                    </button>
                 </article>
 
             </div>
 
-            <p id="no-results" role="status" hidden>
-                No products found.
-            </p>
-
-        </section>
-
-        <section id="cart" class="cart-section">
-
-            <h2>Shopping Cart</h2>
-
-            <div class="cart-box">
-
-                <p id="empty-cart">Your shopping cart is empty.</p>
-
-                <ul id="cart-items"></ul>
-
-                <h3>Total: $<span id="cart-total">0.00</span></h3>
-
-                <button id="clear-cart">Clear Cart</button>
-
-                <p id="cart-message" role="status"></p>
-
+            <div class="center">
+                <a href="products.html" class="shop-btn">View All Products</a>
             </div>
-
-        </section>
-
-        <section id="about" class="about-section">
-
-            <img src="images/about.jpg" alt="Fresh groceries displayed in a supermarket" loading="lazy">
-
-            <div class="about-content">
-
-                <h2>About GreenBasket</h2>
-
-                <p>
-                    GreenBasket is an online grocery store offering
-                    fresh fruits, vegetables and everyday essentials
-                    at affordable prices.
-                </p>
-
-                <p>
-                    Our goal is to make grocery shopping simple and
-                    convenient. Customers can browse products,
-                    compare prices and select their favourite
-                    groceries from the comfort of their homes.
-                </p>
-
-                <a href="#products" class="shop-btn">
-                    Explore Products
-                </a>
-
-            </div>
-
-        </section>
-
-        <section id="contact" class="contact-section">
-
-            <h2>Contact Us</h2>
-
-            <p class="section-description">
-                Have a question? Send us a message.
-            </p>
-
-            <form id="contact-form">
-
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" required>
-
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" required>
-
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
-
-                <button type="submit">Send Message</button>
-
-                <p id="form-message" role="status"></p>
-
-            </form>
 
         </section>
 
     </main>
 
     <footer>
-
-        <h3>GreenBasket</h3>
-
+        <h2>GreenBasket</h2>
         <p>Fresh groceries at affordable prices.</p>
-
         <p>Sydney, NSW, Australia</p>
-
+        <p>Academic website demonstration</p>
         <p>&copy; 2026 GreenBasket. All rights reserved.</p>
-
     </footer>
 
 </body>
