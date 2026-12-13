@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBasket | Products</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo">Green<span>Basket</span></a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="products.html" aria-current="page">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="#cart">Cart (<span class="cart-count">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-heading">
+            <h1>Our Products</h1>
+            <p>Choose from our range of fresh groceries.</p>
+        </section>
+
+        <section class="products-section" aria-label="Product catalogue">
+
+            <div class="filters">
+
+                <label for="search">Search:</label>
+
+                <input type="search" id="search" placeholder="Search products">
+
+                <label for="category">Category:</label>
+
+                <select id="category">
+                    <option value="all">All Products</option>
+                    <option value="fruit">Fruits</option>
+                    <option value="vegetable">Vegetables</option>
+                    <option value="dairy">Dairy &amp; Eggs</option>
+                    <option value="bakery">Bakery</option>
+                </select>
+
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product" data-category="fruit">
+                    <img src="images/banana.jpg" alt="Fresh bananas" loading="lazy">
+                    <h2>Bananas</h2>
+                    <p>1 kg</p>
+                    <p class="price">$3.50</p>
+                    <button class="add-btn" data-name="Bananas" data-price="3.50" aria-label="Add bananas to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="fruit">
+                    <img src="images/strawberry.jpg" alt="Fresh strawberries" loading="lazy">
+                    <h2>Strawberries</h2>
+                    <p>250 g</p>
+                    <p class="price">$5.00</p>
+                    <button class="add-btn" data-name="Strawberries" data-price="5.00" aria-label="Add strawberries to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="fruit">
+                    <img src="images/avocado.jpg" alt="Fresh avocados" loading="lazy">
+                    <h2>Avocados</h2>
+                    <p>2 pieces</p>
+                    <p class="price">$4.00</p>
+                    <button class="add-btn" data-name="Avocados" data-price="4.00" aria-label="Add avocados to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="vegetable">
+                    <img src="images/carrot.jpg" alt="Fresh carrots" loading="lazy">
+                    <h2>Carrots</h2>
+                    <p>1 kg</p>
+                    <p class="price">$2.50</p>
+                    <button class="add-btn" data-name="Carrots" data-price="2.50" aria-label="Add carrots to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="vegetable">
+                    <img src="images/potato.jpg" alt="Fresh potatoes" loading="lazy">
+                    <h2>Potatoes</h2>
+                    <p>1 kg</p>
+                    <p class="price">$3.00</p>
+                    <button class="add-btn" data-name="Potatoes" data-price="3.00" aria-label="Add potatoes to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="dairy">
+                    <img src="images/milk.jpg" alt="Fresh milk" loading="lazy">
+                    <h2>Milk</h2>
+                    <p>2 litres</p>
+                    <p class="price">$4.50</p>
+                    <button class="add-btn" data-name="Milk" data-price="4.50" aria-label="Add milk to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="dairy">
+                    <img src="images/eggs.jpg" alt="Fresh eggs" loading="lazy">
+                    <h2>Eggs</h2>
+                    <p>12 pieces</p>
+                    <p class="price">$6.00</p>
+                    <button class="add-btn" data-name="Eggs" data-price="6.00" aria-label="Add eggs to cart">Add to Cart</button>
+                </article>
+
+                <article class="product" data-category="bakery">
+                    <img src="images/bread.jpg" alt="Freshly baked bread" loading="lazy">
+                    <h2>Bread</h2>
+                    <p>1 loaf</p>
+                    <p class="price">$3.80</p>
+                    <button class="add-btn" data-name="Bread" data-price="3.80" aria-label="Add bread to cart">Add to Cart</button>
+                </article>
+
+            </div>
+
+            <p id="no-results" role="status" hidden>No products found.</p>
+
+        </section>
+
+        <section id="cart" class="cart-section">
+
+            <h2>Shopping Cart</h2>
+
+            <div class="cart-box">
+
+                <p id="empty-cart">Your shopping cart is empty.</p>
+
+                <ul id="cart-items"></ul>
+
+                <h3>Total: $<span id="cart-total">0.00</span></h3>
+
+                <button id="clear-cart">Clear Cart</button>
+
+                <p id="cart-message" role="status"></p>
+
+                <p class="small-text">
+                    This cart is for demonstration purposes only.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>GreenBasket</h2>
+        <p>Fresh groceries at affordable prices.</p>
+        <p>Sydney, NSW, Australia</p>
+        <p>Academic website demonstration</p>
+        <p>&copy; 2026 GreenBasket. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

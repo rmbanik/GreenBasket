@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBasket | Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo">Green<span>Basket</span></a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="gallery.html" aria-current="page">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="products.html#cart">Cart (<span class="cart-count">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-heading">
+            <h1>Product Gallery</h1>
+            <p>Explore our fresh grocery products.</p>
+        </section>
+
+        <section class="gallery-section" aria-label="Interactive product gallery">
+
+            <p class="section-description">
+                Select a picture below to view a larger image.
+            </p>
+
+            <figure class="gallery-display">
+
+                <img id="large-image" src="images/banana.jpg" alt="Fresh bananas">
+
+                <figcaption id="image-caption" aria-live="polite">
+                    Fresh Bananas
+                </figcaption>
+
+            </figure>
+
+            <div class="gallery-grid">
+
+                <button class="gallery-btn" data-image="images/banana.jpg" data-alt="Fresh bananas" data-caption="Fresh Bananas" aria-pressed="true">
+                    <img src="images/banana.jpg" alt="Fresh bananas" loading="lazy">
+                    <span>Bananas</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/strawberry.jpg" data-alt="Fresh strawberries" data-caption="Fresh Strawberries" aria-pressed="false">
+                    <img src="images/strawberry.jpg" alt="Fresh strawberries" loading="lazy">
+                    <span>Strawberries</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/avocado.jpg" data-alt="Fresh avocados" data-caption="Fresh Avocados" aria-pressed="false">
+                    <img src="images/avocado.jpg" alt="Fresh avocados" loading="lazy">
+                    <span>Avocados</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/carrot.jpg" data-alt="Fresh carrots" data-caption="Fresh Carrots" aria-pressed="false">
+                    <img src="images/carrot.jpg" alt="Fresh carrots" loading="lazy">
+                    <span>Carrots</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/potato.jpg" data-alt="Fresh potatoes" data-caption="Fresh Potatoes" aria-pressed="false">
+                    <img src="images/potato.jpg" alt="Fresh potatoes" loading="lazy">
+                    <span>Potatoes</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/milk.jpg" data-alt="Fresh milk" data-caption="Fresh Milk" aria-pressed="false">
+                    <img src="images/milk.jpg" alt="Fresh milk" loading="lazy">
+                    <span>Milk</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/eggs.jpg" data-alt="Fresh eggs" data-caption="Fresh Eggs" aria-pressed="false">
+                    <img src="images/eggs.jpg" alt="Fresh eggs" loading="lazy">
+                    <span>Eggs</span>
+                </button>
+
+                <button class="gallery-btn" data-image="images/bread.jpg" data-alt="Freshly baked bread" data-caption="Freshly Baked Bread" aria-pressed="false">
+                    <img src="images/bread.jpg" alt="Freshly baked bread" loading="lazy">
+                    <span>Bread</span>
+                </button>
+
+            </div>
+
+            <div class="center">
+                <a href="products.html" class="shop-btn">Shop Products</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>GreenBasket</h2>
+        <p>Fresh groceries at affordable prices.</p>
+        <p>Sydney, NSW, Australia</p>
+        <p>Academic website demonstration</p>
+        <p>&copy; 2026 GreenBasket. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
